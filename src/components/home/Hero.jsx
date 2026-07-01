@@ -89,16 +89,16 @@ export default function Hero() {
     }}
     className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[450px] h-[450px] rounded-full bg-cyan-500 blur-[170px] opacity-20"
   />
-<div className="relative z-20 max-w-7xl mx-auto min-h-screen flex items-center justify-between px-8">
+<div className="relative z-20 max-w-7xl mx-auto min-h-screen flex flex-col-reverse lg:flex-row items-center justify-between px-6 sm:px-8 pt-24 lg:pt-0">
 
   {/* LEFT SIDE */}
-  <div className="w-1/2">
+  <div className="w-full lg:w-1/2 text-center lg:text-left mt-16 lg:mt-0">
 
-    <div className="inline-flex px-5 py-2 rounded-full border border-blue-500 bg-blue-500/10 text-blue-300 mb-8">
+    <div className="inline-flex px-4 py-2 text-sm sm:text-base rounded-full border border-blue-500 bg-blue-500/10 text-blue-300 mb-8">
       👋 Welcome To My Portfolio
     </div>
 
-    <h2 className="text-5xl font-bold text-white">
+    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
       Hi, I'm
     </h2>
 
@@ -106,12 +106,12 @@ export default function Hero() {
   initial={{ opacity: 0, y: 40 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 1 }}
-  className="text-7xl lg:text-8xl font-black mt-4 bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-500 bg-clip-text text-transparent"
+ className="text-5xl sm:text-6xl lg:text-8xl font-black mt-4 leading-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-500 bg-clip-text text-transparent"
 >
   Vikash Kumar
 </motion.h1>
 
-    <div className="text-3xl mt-8 h-12 text-white">
+    <div className="text-xl sm:text-2xl lg:text-3xl mt-6 lg:mt-8 h-10 lg:h-12 text-white">
 
       <Typewriter
         words={[
@@ -126,18 +126,16 @@ export default function Hero() {
 
     </div>
 
-    <p className="text-gray-400 mt-8 max-w-xl leading-8 text-lg">
+    <p className="text-gray-400 mt-6 lg:mt-8 max-w-xl mx-auto lg:mx-0 leading-8 text-base lg:text-lg">
 
       Passionate about building modern web applications,
       AI powered software and secure backend systems.
 
     </p>
-    <div className="flex gap-5 mt-10">
-
+    <div className="flex flex-col sm:flex-row gap-4 mt-10 justify-center lg:justify-start">
   <button
 className="
-px-9
-py-4
+w-full sm:w-auto px-8 py-4
 rounded-2xl
 bg-gradient-to-r
 from-cyan-500
@@ -152,7 +150,7 @@ duration-500
 Explore my work
 </button>
 
-  <button className="px-8 py-4 rounded-2xl border border-gray-600 hover:border-blue-500 hover:bg-white/5 transition duration-300">
+  <button className="w-full sm:w-auto px-8 py-4 rounded-2xl border border-gray-600 hover:border-blue-500 hover:bg-white/5 transition duration-300">
     Download Resume
   </button>
 
@@ -161,17 +159,20 @@ Explore my work
   initial={{ opacity: 0, y: 30 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 1.2 }}
-  className="
-  mt-10
-  w-fit
-  rounded-3xl
-  border
-  border-white/10
-  bg-white/5
-  backdrop-blur-xl
-  p-6
-  shadow-xl
-  "
+ className="
+mt-10
+w-full
+sm:w-fit
+mx-auto
+lg:mx-0
+rounded-3xl
+border
+border-white/10
+bg-white/5
+backdrop-blur-xl
+p-6
+shadow-xl
+"
 >
 
   <div className="flex items-center gap-3">
@@ -202,10 +203,11 @@ Explore my work
 
   {/* RIGHT SIDE */}
 
-<div className="w-1/2 flex justify-center items-center relative">
+<div className="w-full lg:w-1/2 flex justify-center items-center relative mb-10 lg:mb-0">
 
   {/* Glow */}
-  <div className="absolute w-[650px] h-[650px] rounded-full bg-blue-500/20 blur-[170px]" />
+  <div className="absolutew-[320px] sm:w-[500px] lg:w-[650px]
+h-[320px] sm:h-[500px] lg:h-[650px] rounded-full bg-blue-500/20 blur-[170px]" />
 
   {/* Ring 1 */}
   <motion.div
@@ -215,7 +217,8 @@ Explore my work
       duration: 35,
       ease: "linear",
     }}
-    className="absolute w-[520px] h-[520px] rounded-full border border-cyan-500/20"
+    className="absolute w-[280px] sm:w-[420px] lg:w-[520px]
+h-[280px] sm:h-[420px] lg:h-[520px] rounded-full border border-cyan-500/20"
   />
 
   {/* Ring 2 */}
@@ -226,7 +229,8 @@ Explore my work
       duration: 28,
       ease: "linear",
     }}
-    className="absolute w-[620px] h-[620px] rounded-full border border-purple-500/20"
+    className="absolute w-[330px] sm:w-[500px] lg:w-[620px]
+h-[330px] sm:h-[500px] lg:h-[620px] rounded-full border border-purple-500/20"
   />
 
   {/* Photo */}
@@ -249,7 +253,11 @@ Explore my work
     className="
       relative
       z-20
-      h-[105vh]
+      w-[260px]
+sm:w-[340px]
+lg:w-auto
+max-h-[450px]
+lg:max-h-[105vh]
       object-contain
       drop-shadow-[0_40px_120px_rgba(59,130,246,.55)]
     "

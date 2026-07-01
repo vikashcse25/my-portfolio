@@ -15,7 +15,7 @@ import about from "../../data/about";
 
 export default function AboutPreview() {
   return (
-    <section className="relative py-36 overflow-hidden">
+    <section className="relative py-20 md:py-28 lg:py-36 overflow-hidden">
 
       {/* ================= BACKGROUND ================= */}
 
@@ -27,7 +27,7 @@ export default function AboutPreview() {
 
       </div>
 
-      <div className="max-w-7xl mx-auto px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
         {/* ================= HEADING ================= */}
 
@@ -36,16 +36,16 @@ export default function AboutPreview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: .8 }}
-          className="text-center mb-24"
+          className="text-center mb-14 md:mb-20 lg:mb-24"
         >
 
-          <p className="uppercase tracking-[8px] text-cyan-400 mb-5">
+          <p className="uppercase tracking-[4px] md:tracking-[8px] text-cyan-400 mb-4">
 
             About
 
           </p>
 
-          <h2 className="text-6xl font-black">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black">
 
             Know
 
@@ -57,7 +57,7 @@ export default function AboutPreview() {
 
           </h2>
 
-          <p className="text-gray-400 mt-8 text-xl max-w-3xl mx-auto leading-9">
+          <p className="text-gray-400 mt-6 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-7 lg:leading-9 px-2">
 
             A passionate Full Stack Developer focused on building scalable,
             secure and AI powered web applications.
@@ -68,7 +68,7 @@ export default function AboutPreview() {
 
         {/* ================= GRID ================= */}
 
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
 
           {/* ====================================================== */}
           {/* LEFT SIDE */}
@@ -79,7 +79,7 @@ export default function AboutPreview() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: .8 }}
-            className="relative"
+            className="relative order-2 lg:order-1"
           >
 
             {/* Glow */}
@@ -90,14 +90,15 @@ export default function AboutPreview() {
 
             <div
               className="
-              relative
-              rounded-[40px]
+relative
+rounded-[25px]
+lg:rounded-[40px]
               border
               border-white/10
               bg-white/[0.05]
               backdrop-blur-2xl
               overflow-hidden
-              p-10
+              p-5 sm:p-8 lg:p-10
               "
             >
 
@@ -132,8 +133,12 @@ export default function AboutPreview() {
                 <div
                   className="
                   absolute
-                  w-72
-                  h-72
+                  w-52
+h-52
+sm:w-64
+sm:h-64
+lg:w-72
+lg:h-72
                   rounded-full
                   bg-cyan-500/20
                   blur-3xl
@@ -151,22 +156,26 @@ export default function AboutPreview() {
                   src={profile}
                   alt="Profile"
                   className="
-                  relative
-                  z-20
-                  w-72
-                  h-72
-                  object-cover
-                  rounded-full
-                  border-4
-                  border-cyan-400/20
-                  "
+relative
+z-20
+w-48
+h-48
+sm:w-60
+sm:h-60
+lg:w-72
+lg:h-72
+object-cover
+rounded-full
+border-4
+border-cyan-400/20
+"
                 />
 
               </div>
 
               {/* Name */}
 
-              <h3 className="text-center text-4xl font-black mt-10">
+              <h3 className="text-center text-3xl lg:text-4xl font-black mt-8">
 
                 {about.name}
 
@@ -180,9 +189,9 @@ export default function AboutPreview() {
 
               {/* Info Cards */}
 
-              <div className="grid grid-cols-2 gap-5 mt-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
 
-                <div className="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5">
 
                   <FaUserGraduate className="text-cyan-400 text-2xl mb-3" />
 
@@ -264,6 +273,7 @@ export default function AboutPreview() {
           {/* ====================================================== */}
 
           <motion.div
+className="order-1 lg:order-2"
             initial={{ opacity: 0, x: 70 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -278,7 +288,7 @@ export default function AboutPreview() {
 
             </div>
 
-            <h2 className="text-5xl font-black leading-tight mt-8">
+            <h2 className="text-4xl md:text-5xl font-black leading-tight mt-6">
 
               Building
 
@@ -294,7 +304,7 @@ export default function AboutPreview() {
 
             </h2>
 
-            <p className="text-gray-400 leading-9 text-lg mt-10">
+            <p className="text-gray-400 leading-7 lg:leading-9 text-base lg:text-lg mt-8">
 
               {about.bio}
 
@@ -302,7 +312,7 @@ export default function AboutPreview() {
 
             {/* Highlights */}
 
-            <div className="grid sm:grid-cols-2 gap-5 mt-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10">
 
               {about.highlights.map((item, index) => (
 
@@ -356,7 +366,7 @@ export default function AboutPreview() {
 
             {/* Buttons */}
 
-            <div className="flex flex-wrap gap-6 mt-14">
+            <div className="flex flex-col sm:flex-row gap-4 mt-10">
 
               <button
                 className="

@@ -15,14 +15,14 @@ import {
 } from "react-icons/si";
 
 const techs = [
-  { icon: <FaReact />, x: 0, y: -220 },
-  { icon: <FaNodeJs />, x: 170, y: -140 },
-  { icon: <SiMongodb />, x: 220, y: 0 },
-  { icon: <SiExpress />, x: 170, y: 140 },
-  { icon: <FaDocker />, x: 0, y: 220 },
-  { icon: <FaGitAlt />, x: -170, y: 140 },
-  { icon: <SiJavascript />, x: -220, y: 0 },
-  { icon: <SiTailwindcss />, x: -170, y: -140 },
+  { icon: <FaReact />, x: 0, y: -140 },
+  { icon: <FaNodeJs />, x: 110, y: -95 },
+  { icon: <SiMongodb />, x: 140, y: 0 },
+  { icon: <SiExpress />, x: 110, y: 95 },
+  { icon: <FaDocker />, x: 0, y: 140 },
+  { icon: <FaGitAlt />, x: -110, y: 95 },
+  { icon: <SiJavascript />, x: -140, y: 0 },
+  { icon: <SiTailwindcss />, x: -110, y: -95 },
 ];
 
 export default function TechOrbit() {
@@ -35,12 +35,13 @@ export default function TechOrbit() {
         ease: "linear",
       }}
       className="
-      absolute
-      inset-0
-      flex
-      items-center
-      justify-center
-      pointer-events-none
+        absolute
+        inset-0
+        hidden
+        lg:flex
+        items-center
+        justify-center
+        pointer-events-none
       "
     >
       {techs.map((item, i) => (
@@ -50,22 +51,27 @@ export default function TechOrbit() {
             position: "absolute",
             transform: `translate(${item.x}px, ${item.y}px)`,
           }}
-          whileHover={{ scale: 1.3 }}
+          whileHover={{
+            scale: 1.2,
+          }}
           className="
-          w-16
-          h-16
-          rounded-full
-          bg-white/5
-          border
-          border-cyan-500/20
-          backdrop-blur-xl
-          flex
-          items-center
-          justify-center
-          text-3xl
-          text-cyan-300
-          shadow-lg
-          shadow-cyan-500/20
+            w-12
+            h-12
+            xl:w-16
+            xl:h-16
+            rounded-full
+            bg-white/5
+            border
+            border-cyan-500/20
+            backdrop-blur-xl
+            flex
+            items-center
+            justify-center
+            text-xl
+            xl:text-3xl
+            text-cyan-300
+            shadow-lg
+            shadow-cyan-500/20
           "
         >
           {item.icon}

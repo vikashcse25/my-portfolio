@@ -17,33 +17,33 @@ const icons = [
 
 export default function SkillsPreview() {
   return (
-    <section className="relative py-36 overflow-hidden">
+    <section className="relative py-20 md:py-28 lg:py-36 overflow-hidden">
 
       <div className="absolute inset-0 -z-10">
 
-        <div className="absolute left-0 top-0 w-[550px] h-[550px] rounded-full bg-cyan-500/10 blur-[170px]" />
+        <div className="absolute left-0 top-0 w-[350px] sm:w-[450px] lg:w-[550px] h-[350px] sm:h-[450px] lg:h-[550px] rounded-full bg-cyan-500/10 blur-[140px] lg:blur-[170px]" />
 
-        <div className="absolute right-0 bottom-0 w-[650px] h-[650px] rounded-full bg-purple-500/10 blur-[170px]" />
+        <div className="absolute right-0 bottom-0 w-[400px] sm:w-[500px] lg:w-[650px] h-[400px] sm:h-[500px] lg:h-[650px] rounded-full bg-purple-500/10 blur-[140px] lg:blur-[170px]" />
 
       </div>
 
-      <div className="max-w-7xl mx-auto px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: .8 }}
-          className="text-center mb-24"
+          className="text-center mb-14 md:mb-20 lg:mb-24"
         >
 
-          <p className="uppercase tracking-[8px] text-cyan-400 mb-5">
+          <p className="uppercase tracking-[4px] md:tracking-[8px] text-cyan-400 mb-4">
 
             Skills
 
           </p>
 
-          <h2 className="text-6xl font-black">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black">
 
             Technical
 
@@ -55,7 +55,7 @@ export default function SkillsPreview() {
 
           </h2>
 
-          <p className="text-gray-400 mt-8 max-w-3xl mx-auto text-xl leading-9">
+          <p className="text-gray-400 mt-6 max-w-3xl mx-auto text-base sm:text-lg lg:text-xl leading-7 lg:leading-9 px-2">
 
             Technologies, programming languages and modern tools
             I use to build scalable software.
@@ -64,7 +64,7 @@ export default function SkillsPreview() {
 
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
 
           {skills.map((skill, index) => (
 
@@ -81,13 +81,16 @@ export default function SkillsPreview() {
                 y: -10,
               }}
               className="
-              rounded-[32px]
+              rounded-2xl
+              lg:rounded-[32px]
               border
               border-white/10
               bg-white/[0.04]
               backdrop-blur-2xl
               overflow-hidden
-              p-8
+              p-5
+              sm:p-6
+              lg:p-8
               relative
               "
             >
@@ -98,13 +101,16 @@ export default function SkillsPreview() {
 
               <div
                 className={`
-                w-16
-                h-16
+                w-14
+                h-14
+                sm:w-16
+                sm:h-16
                 rounded-2xl
                 flex
                 items-center
                 justify-center
-                text-3xl
+                text-2xl
+                sm:text-3xl
                 bg-gradient-to-br
                 ${skill.color}
                 `}
@@ -114,70 +120,70 @@ export default function SkillsPreview() {
 
               </div>
 
-              <h3 className="text-3xl font-bold mt-8">
+              <h3 className="text-2xl lg:text-3xl font-bold mt-6 lg:mt-8">
 
                 {skill.category}
 
               </h3>
 
-              <div className="mt-10 space-y-7">
-                              {skill.items.map((item, i) => (
+              <div className="mt-6 lg:mt-10 space-y-5 lg:space-y-7">
+                                {skill.items.map((item, i) => (
 
-                <div key={i}>
+                  <div key={i}>
 
-                  <div className="flex justify-between mb-3">
+                    <div className="flex justify-between mb-2 lg:mb-3">
 
-                    <span className="font-medium">
+                      <span className="font-medium text-sm sm:text-base">
 
-                      {item.name}
+                        {item.name}
 
-                    </span>
+                      </span>
 
-                    <span className="text-cyan-400 font-semibold">
+                      <span className="text-cyan-400 font-semibold text-sm sm:text-base">
 
-                      {item.level}%
+                        {item.level}%
 
-                    </span>
+                      </span>
+
+                    </div>
+
+                    <div className="w-full h-2.5 lg:h-3 rounded-full bg-white/10 overflow-hidden">
+
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{
+                          width: `${item.level}%`,
+                        }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 1.2,
+                          delay: i * .12,
+                        }}
+                        className={`
+                        h-full
+                        rounded-full
+                        bg-gradient-to-r
+                        ${skill.color}
+                        `}
+                      />
+
+                    </div>
 
                   </div>
 
-                  <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden">
-
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{
-                        width: `${item.level}%`,
-                      }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 1.2,
-                        delay: i * .12,
-                      }}
-                      className={`
-                      h-full
-                      rounded-full
-                      bg-gradient-to-r
-                      ${skill.color}
-                      `}
-                    />
-
-                  </div>
-
-                </div>
-
-              ))}
+                ))}
 
               </div>
 
-              <div className="mt-10 flex justify-between items-center">
+              <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
 
-                <span className="text-gray-400">
+                <span className="text-gray-400 text-sm sm:text-base">
 
                   Professional Level
 
                 </span>
 
-                <span className="px-4 py-2 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/20">
+                <span className="px-4 py-2 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/20 text-sm">
 
                   Advanced
 
@@ -196,6 +202,4 @@ export default function SkillsPreview() {
     </section>
 
   );
-
-}
-              
+}                         
